@@ -1,0 +1,52 @@
+﻿@page "/counter"
+<PageTitle>Counter</PageTitle>
+
+<div class="container py-5">
+    <div class="row justify-content-center">
+        <div class="col-lg-6 col-md-8">
+
+            <div class="text-center py-5">
+                <!-- Big Beautiful Title -->
+                <h1 class="display-4 fw-bold text-primary mb-4">
+                    Counter
+                </h1>
+
+                <!-- Large Counter Display -->
+                <div class="mb-5">
+                    <h2 class="display-1 fw-bold text-dark">
+                        @currentCount
+                    </h2>
+                    <p class="lead text-muted">
+                        Current count
+                    </p>
+                </div>
+
+                <!-- Stylish Button -->
+                <button class="btn btn-primary btn-lg px-5 py-3 shadow-lg rounded-pill"
+                        @onclick="IncrementCount">
+                    Click me!
+                </button>
+
+                <!-- Fun message when count is high -->
+                @if (currentCount >= 10)
+                {
+                    <div class="mt-4">
+                        <span class="badge bg-success fs-5 px-4 py-2">
+                            Great job! Keep clicking!
+                        </span>
+                    </div>
+                }
+            </div>
+
+        </div>
+    </div>
+</div>
+
+@code {
+    private int currentCount = 0;
+
+    private void IncrementCount()
+    {
+        currentCount++;
+    }
+}

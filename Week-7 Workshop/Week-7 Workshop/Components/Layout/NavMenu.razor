@@ -1,0 +1,92 @@
+﻿<div class="navbar-container">
+
+    <!-- Brand -->
+    <div class="navbar-left">
+        <a class="navbar-brand">Week-7 Workshop</a>
+    </div>
+
+    <!-- Horizontal Menu -->
+    <div class="navbar-right">
+        <NavLink class="nav-item-link" href="" Match="NavLinkMatch.All">
+            <span class="bi bi-house-door-fill"></span> Home
+        </NavLink>
+
+        <NavLink class="nav-item-link" href="counter">
+            <span class="bi bi-plus-square-fill"></span> Counter
+        </NavLink>
+
+        <NavLink class="nav-item-link" href="weather">
+            <span class="bi bi-list-nested"></span> Weather
+        </NavLink>
+
+        <NavLink class="nav-item-link" href="intro">
+            <span class="bi bi-house"></span> College Intro
+        </NavLink>
+
+        <NavLink class="nav-item-link" href="profile">
+            <span class="bi bi-person"></span> Student Profile
+        </NavLink>
+    </div>
+
+</div>
+
+
+<style>
+    /* Overall Navbar Container */
+    .navbar-container {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        background: #263238; /* modern dark blue-grey */
+        color: #ffffff;
+        padding: 12px 20px;
+        box-shadow: 0 2px 6px rgba(0,0,0,0.2);
+    }
+
+    /* Brand Name */
+    .navbar-brand {
+        font-size: 20px;
+        font-weight: bold;
+        color: #ffffff;
+        text-decoration: none;
+    }
+
+    /* Menu Container */
+    .navbar-right {
+        display: flex;
+        gap: 20px;
+        align-items: center;
+    }
+
+    /* Each Menu Item */
+    .nav-item-link {
+        display: flex;
+        align-items: center;
+        gap: 6px;
+        color: #cfd8dc;
+        text-decoration: none;
+        font-size: 16px;
+        padding: 6px 10px;
+        border-radius: 6px;
+        transition: 0.2s ease;
+    }
+
+    /* Hover Effect */
+    .nav-item-link:hover {
+        background: rgba(255,255,255,0.15);
+        color: white;
+        transform: translateY(-2px);
+    }
+
+    /* Active Page Highlight */
+    .nav-item-link.active {
+        background: rgba(255,255,255,0.25);
+        color: #ffffff;
+        font-weight: bold;
+    }
+
+    /* Icon Size */
+    .nav-item-link span {
+        font-size: 18px;
+    }
+</style>

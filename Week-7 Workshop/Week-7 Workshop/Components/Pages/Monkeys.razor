@@ -1,0 +1,61 @@
+﻿@page "/monkeys"
+@using System.Collections.Generic
+<PageTitle>Monkey Gallery</PageTitle>
+
+<div class="container py-5">
+    <h1 class="text-center mb-5 display-5 fw-bold text-primary">
+        Monkey Gallery
+    </h1>
+
+    @if (monkeys == null || monkeys.Count == 0)
+    {
+        <div class="text-center py-5">
+            <div class="alert alert-warning d-inline-block">
+                <strong>No monkeys found</strong>
+            </div>
+        </div>
+    }
+    else
+    {
+        <div class="row row-cols-1 row-cols-md-2 row-cols-lg-3 g-4">
+            @foreach (var monkey in monkeys)
+            {
+                <div class="col">
+                    <div class="card h-100 shadow hover-shadow border-0 overflow-hidden">
+                        <img src="@monkey.Image"
+                             class="card-img-top"
+                             alt="@monkey.Name"
+                             style="height: 280px; object-fit: cover;" />
+                        <div class="card-body text-center bg-light">
+                            <h4 class="card-title mb-2">@monkey.Name</h4>
+                            <p class="text-muted mb-0">
+                                <i class="bi bi-geo-alt-fill"></i> @monkey.Location
+                            </p>
+                        </div>
+                    </div>
+                </div>
+            }
+        </div>
+    }
+</div>
+
+@code {
+    private List<Monkey> monkeys;
+
+    protected override void OnInitialized()
+    {
+        monkeys = new List<Monkey>
+        {
+            new Monkey { Name = "Baboon", Location = "Africa & Asia", Image = "https://raw.githubusercontent.com/jamesmontemagno/app-monkeys/master/baboon.jpg" },
+            new Monkey { Name = "Capuchin Monkey", Location = "Central & South America", Image = "https://raw.githubusercontent.com/jamesmontemagno/app-monkeys/master/capuchin.jpg" },
+            new Monkey { Name = "Blue Monkey", Location = "Central & East Africa", Image = "https://raw.githubusercontent.com/jamesmontemagno/app-monkeys/master/bluemonkey.jpg" }
+        };
+    }
+
+    public class Monkey
+    {
+        public string Name { get; set; } = string.Empty;
+        public string Location { get; set; } = string.Empty;
+        public string Image { get; set; } = string.Empty;
+    }
+}
